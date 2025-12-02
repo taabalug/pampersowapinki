@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro Watch Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'retro': ['"Press Start 2P"', 'cursive'],
+            },
+            colors: {
+              'retro-bg': '#050510',
+              'retro-green': '#39ff14',
+              'retro-purple': '#b026ff',
+              'retro-white': '#ffffff',
+            },
+            boxShadow: {
+              'retro': '4px 4px 0px 0px rgba(255, 255, 255, 0.5)',
+              'retro-active': '2px 2px 0px 0px rgba(255, 255, 255, 0.5)',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #050510;
+        color: #39ff14;
+        font-family: 'Press Start 2P', cursive;
+        overflow-x: hidden;
+      }
+      
+      /* Starry Background Effect */
+      .starry-bg {
+        background-color: #050510;
+        background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+        background-size: 550px 550px, 350px 350px, 250px 250px;
+        background-position: 0 0, 40px 60px, 130px 270px;
+        animation: starsMove 100s linear infinite;
+      }
+
+      @keyframes starsMove {
+        from { background-position: 0 0, 40px 60px, 130px 270px; }
+        to { background-position: 550px 550px, 390px 410px, 380px 520px; }
+      }
+
+      /* Custom scrollbar for retro feel */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000; 
+        border-left: 2px solid white;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #b026ff; 
+        border: 2px solid white;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #39ff14; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="starry-bg min-h-screen"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
